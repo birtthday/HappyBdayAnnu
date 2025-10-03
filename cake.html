@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Sweet Celebration!</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <style>
+        /* CSS Variables for easy color management */
+        :root {
+            /* Darker background colors */
+            --bg-grad-1: #1a1a2e; /* Dark blue/purple */
+            --bg-grad-2: #16213e;
+            --bg-grad-3: #0f3460;
+            --bg-grad-4: #533483;
+
+            --pink-glow: #ff71b6;
+            --pink-light: #ff9ecd;
+            --flame-1: #ff9d00;
+            --flame-2: #ff5e00;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(45deg, var(--bg-grad-1), var(--bg-grad-2), var(--bg-grad-3), var(--bg-grad-4));
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: "Arial", sans-serif;
+            overflow: hidden; /* Prevents scrollbars from sparkles */
+        }
+        
+        /* Sparkle container to hold all falling sparkles */
+        #sparkle-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Allows clicks to go through to the cake */
+            z-index: 999;
+        }
+
+        .sparkle {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            opacity: 0; /* Initially hidden */
+        }
+        
+        .heading {
+            /* Using clamp for responsive font size */
+            font-size: clamp(2rem, 8vw, 4rem);
+            color: var(--pink-glow);
+            text-shadow: 0 0 10px rgba(255, 113, 182, 0.5),
+                         0 0 20px rgba(255, 113, 182, 0.3), 
+                         0 0 30px rgba(255, 113, 182, 0.2);
+            margin-bottom: 2rem;
+            text-align: center;
+            animation: glow 2s ease-in-out infinite alternate;
+            z-index: 10;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px var(--pink-glow), 0 0 20px var(--pink-glow), 0 0 30px var(--pink-light); }
+            to { text-shadow: 0 0 20px var(--pink-glow), 0 0 30px var(--pink-glow), 0 0 40px var(--pink-light); }
+        }
+
+        .cake-container {
+            position: relative;
+            /* Using vmin for responsive sizing that respects both width and height */
+            width: 60vmin;
+            height: 60vmin;
+            max-width: 300px;
+            max-height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .cake {
+            position: relative;
+            width: 90%;
+            height: 80%;
+            transform-style: preserve-3d;
+            transform: perspective(1000px) rotateX(10deg);
+            transition: transform 0.3s ease;
+        }
+
+        .cake:hover {
+            transform: perspective(1000px) rotateX(10deg) scale(1.05);
+        }
+
+        .layer {
+            position: absolute;
+            width: 100%;
+            background: linear-gradient(to right, var(--pink-light), var(--pink-glow));
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .layer-1 {
+            height: 35%;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .layer-2 {
+            height: 30%;
+            bottom: 35%;
+            width: 88%;
+            background: linear-gradient(to right, #ffb7e0, #ff8ac7);
+        }
+
+        .layer-3 {
+            height: 25%;
+            bottom: 65%;
+            width: 76%;
+            background: linear-gradient(to right, #ffc4e6, #ffa3d4);
+        }
+
+        .candle {
+            position: absolute;
+            width: 10%;
+            height: 25%;
+            background: linear-gradient(to right, #fff, #ffd1e3);
+            top: -25%; /* Position relative to layer-3 */
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 10px;
+            z-index: 10;
+        }
+
+        .flame {
+            position: absolute;
+            width: 100%;
+            height: 70%;
+            background: linear-gradient(to bottom, var(--flame-1), var(--flame-2));
+            border-radius: 50% 50% 20% 20%;
+            top: -60%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: flicker 1s infinite;
+            filter: drop-shadow(0 0 10px var(--flame-1));
+        }
+
+        .smoke {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: rgba(224, 224, 224, 0.8);
+            border-radius: 50%;
+            filter: blur(5px);
+            opacity: 0; /* Initially hidden */
+            top: -95%;
+            left: 50%;
+            transform: translateX(-50%);
+            pointer-events: none;
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) translateX(-50%); opacity: 1; }
+            50% { transform: scale(0.9) translateX(-50%); opacity: 0.8; }
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .next-page-button {
+            position: fixed;
+            bottom: 40px;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: linear-gradient(45deg, var(--pink-light), var(--pink-glow));
+            border: none;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smoother transition */
+            box-shadow: 0 0 15px rgba(255, 113, 182, 0.5), 0 0 30px rgba(255, 113, 182, 0.3);
+            font-family: "Arial", sans-serif;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            pointer-events: none; /* Disable until shown */
+        }
+        
+        .next-page-button.show {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto; /* Enable when shown */
+            animation: pulse 2s infinite 0.5s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+    <div id="sparkle-container"></div>
+    <h1 class="heading">Click the cake to celebrate! 🎂</h1>
+    <div class="cake-container">
+        <div class="cake">
+            <div class="layer layer-1"></div>
+            <div class="layer layer-2"></div>
+            <div class="layer layer-3">
+                <div class="candle">
+                    <div class="flame"></div>
+                    <div class="smoke"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button class="next-page-button">Next Surprise!</button>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const cakeContainer = document.querySelector(".cake-container");
+            const flame = document.querySelector(".flame");
+            const smoke = document.querySelector(".smoke");
+            const nextButton = document.querySelector(".next-page-button");
+            const sparkleContainer = document.getElementById("sparkle-container");
+            const heading = document.querySelector('.heading');
+
+            let isBlownOut = false;
+            let sparkleInterval;
+
+            const sparkleColors = [
+                "#FFD700", "#FF69B4", "#ADD8E6", "#FFFFFF", 
+                "#FFACAC", "#BDE0FE", "#E0C3FC"
+            ];
+
+            // --- Initial page load animation ---
+            gsap.from(heading, { duration: 1, y: -50, opacity: 0, ease: "power2.out" });
+            gsap.from(cakeContainer, { duration: 1, y: 50, opacity: 0, ease: "power2.out", delay: 0.3 });
+
+            function createSparkle() {
+                const sparkle = document.createElement("div");
+                sparkle.className = "sparkle";
+                
+                const size = Math.random() * 8 + 2; // Sparkle size 2px to 10px
+                sparkle.style.width = `${size}px`;
+                sparkle.style.height = `${size}px`;
+                sparkle.style.left = `${Math.random() * 100}%`;
+                sparkle.style.backgroundColor = sparkleColors[Math.floor(Math.random() * sparkleColors.length)];
+                
+                sparkleContainer.appendChild(sparkle);
+
+                gsap.to(sparkle, {
+                    duration: Math.random() * 2 + 2, // Fall duration 2s to 4s
+                    y: window.innerHeight + 20,
+                    opacity: 1,
+                    ease: "power1.out",
+                    rotation: Math.random() * 360,
+                    onComplete: () => {
+                        sparkle.remove();
+                    }
+                });
+            }
+
+            function startCelebration() {
+                if (isBlownOut) return;
+                isBlownOut = true;
+
+                heading.textContent = "Happy Birthday! 🥳"; // Changed message
+
+                const tl = gsap.timeline();
+
+                tl.to(flame, {
+                    duration: 0.5,
+                    opacity: 0,
+                    scale: 0.5,
+                    ease: "power2.in"
+                })
+                .to(smoke, {
+                    duration: 1.5,
+                    opacity: 1,
+                    y: -20,
+                    scale: 1.5,
+                    ease: "power2.out"
+                }, "-=0.2")
+                .to(smoke, {
+                    duration: 1,
+                    opacity: 0,
+                    ease: "power2.in"
+                }, "-=1");
+
+                tl.call(() => {
+                    sparkleInterval = setInterval(createSparkle, 50);
+                });
+                
+                tl.to(nextButton, {
+                    duration: 1,
+                    opacity: 1,
+                    y: 0,
+                    ease: "elastic.out(1, 0.5)",
+                    onStart: () => nextButton.classList.add("show")
+                }, ">0.5");
+
+                setTimeout(() => {
+                    clearInterval(sparkleInterval);
+                }, 5000);
+            }
+
+            cakeContainer.addEventListener("click", startCelebration);
+
+            nextButton.addEventListener("click", () => {
+                window.location.href = 'album.html';
+            });
+        });
+    </script>
+</body>
+</html>

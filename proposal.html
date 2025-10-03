@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Life Together - A Proposal</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* ----------------
+          GLOBAL STYLES 
+        ---------------- */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif; 
+            background-color: #C02B2B; 
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; 
+            text-align: center;
+            overflow: hidden; /* Confetti ko screen se bahar jaane se rokne ke liye */
+        }
+
+        /* ----------------
+          PROPOSAL CONTAINER 
+        ---------------- */
+        .proposal-container {
+            max-width: 500px; 
+            width: 90%; 
+            padding: 20px 10px;
+            box-sizing: border-box;
+            position: relative;
+            z-index: 2; 
+        }
+
+        /* ----------------
+          TEXT & GRAPHICS STYLES (No change) 
+        ---------------- */
+        .proposal-text { margin: 40px 0; line-height: 1.4; font-style: italic; }
+        .proposal-text h1 { font-size: 1.8em; margin-bottom: 5px; }
+        .proposal-text h2 { font-size: 1.6em; margin-bottom: 25px; font-weight: normal; }
+        .proposal-text h3 { font-size: 2.2em; margin-top: 25px; font-weight: bold; color: #FFD700; }
+
+        .top-graphic img,
+        .bottom-graphic img { width: 100%; max-width: 250px; height: auto; filter: drop-shadow(0 0 5px rgba(0, 0, 0, 0.3)); opacity: 0.9; }
+        .top-graphic { margin-bottom: 20px; }
+        .bottom-graphic { margin-top: 30px; border-bottom: 3px solid white; display: inline-block; padding-bottom: 5px; }
+
+        /* ----------------
+          BUTTONS 
+        ---------------- */
+        .action-buttons { margin-top: 30px; }
+        .action-buttons button {
+            background-color: #FFD700; 
+            color: #C02B2B; 
+            border: none;
+            padding: 12px 25px;
+            margin: 0 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        .action-buttons button:hover {
+            background-color: #FFA500; 
+            transform: translateY(-2px);
+        }
+
+        /* ----------------
+          CUSTOM POPUP STYLES (No change)
+        ---------------- */
+        .custom-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+        }
+        .custom-popup.show {
+            display: flex;
+            opacity: 1;
+        }
+        .popup-content {
+            background-color: rgb(239, 239, 239);
+            color: #6c2bc0;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 80%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transform: scale(0.8);
+            transition: transform 0.3s ease-in-out;
+        }
+        .custom-popup.show .popup-content { transform: scale(1); }
+        .popup-content h4 { margin-top: 0; font-size: 1.5em; }
+        .popup-close {
+            background: #C02B2B;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* ----------------
+          RESPONSIVENESS (No change)
+        ---------------- */
+        @media (max-width: 450px) {
+            .proposal-container { padding: 20px 10px; }
+            .proposal-text h1, .proposal-text h2 { font-size: 1.4em; }
+            .proposal-text h3 { font-size: 1.8em; }
+            .action-buttons button { display: block; width: 80%; margin: 10px auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="proposal-container">
+        <div class="proposal-text">
+            <h1>I may not be perfect,</h1>
+            <h2>but with you by my side, I know that anything is possible.</h2>
+            <h3>Will you spend forever with me? Annu❤️ </h3>
+        </div>
+
+        <div class="bottom-graphic">
+            <img src="gif.jpg" alt="Couple Proposal Silhouette">
+        </div>
+
+        <div class="action-buttons">
+            <button id="yesButton">YES! ❤️</button>
+        </div>
+        
+    </div>
+    
+    <div id="custom-popup" class="custom-popup">
+        <div class="popup-content">
+            <h4 id="popup-message"></h4>
+            <button class="popup-close">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const popup = document.getElementById('custom-popup');
+        const messageElement = document.getElementById('popup-message');
+        const closeButton = popup.querySelector('.popup-close');
+        
+        function showPopup(message) {
+            popup.style.display = 'flex'; // Pehle flex karo
+            setTimeout(() => { // Fir class add karo transition ke liye
+                messageElement.textContent = message;
+                popup.classList.add('show');
+            }, 10);
+        }
+
+        function hidePopup() {
+            popup.classList.remove('show');
+            setTimeout(() => {
+                popup.style.display = 'none'; 
+            }, 300); // Transition ke time ke saath match karna hai
+        }
+        
+        // Initial setup
+        popup.style.display = 'none';
+
+        // =========================================================
+        // JAVASCRIPT ME MAGIC YAHAN HAI! ✨
+        // =========================================================
+        document.getElementById('yesButton').onclick = function() {
+            
+            // Step 1: Ekdum se ek bada sa blast karo confetti ka
+            confetti({
+                particleCount: 150,
+                spread: 180,
+                origin: { y: 0.6 },
+                colors: ['#FFD700', '#FF69B4', '#FFFFFF']
+            });
+
+            // Step 2: Thoda celebration effect create karo
+            const duration = 2 * 1000;
+            const end = Date.now() + duration;
+
+            (function frame() {
+                // Left side se launch karo
+                confetti({
+                    particleCount: 2,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#FFD700', '#FFFFFF']
+                });
+                // Right side se launch karo
+                confetti({
+                    particleCount: 2,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#FFD700', '#FFFFFF']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            // Step 3: Thodi der baad Pop-up dikhao
+            setTimeout(() => {
+                showPopup("Aww! That's the best YES ever! Congratulations! 🎉");
+            }, 500); // 0.5 second baad pop-up aayega
+        };
+        
+        closeButton.onclick = hidePopup;
+
+        popup.onclick = function(event) {
+            if (event.target === popup) {
+                hidePopup();
+            }
+        };
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <!-- Google Font for a classy look -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS reset and basic styling */
+        :root {
+            --primary-pink: #FFC0CB;
+            --accent-red: #B70000;
+            --cream-white: #FFFDD0;
+            --dark-blue: #121E42;
+            --gold: #FFD700;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            height: 100%;
+            overflow: hidden; /* Hide scrollbars for full-screen effect */
+            background-color: var(--dark-blue);
+            color: var(--cream-white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        /* Background animation for sparkling stars */
+        .sparkle-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .sparkle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkle-glow 5s infinite;
+        }
+
+        /* Floating hearts animation */
+        .heart-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        @keyframes sparkle-glow {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        /* Main content container */
+        .content {
+            z-index: 10;
+            animation: fadeIn 2s ease-in-out;
+            max-width: 90%;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .main-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--gold);
+            text-shadow: 0 0 10px var(--primary-pink);
+            animation: bounceIn 1.5s ease-out;
+            letter-spacing: 2px;
+            margin: 0;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0); opacity: 0; }
+            60% { transform: scale(1.1); opacity: 1; }
+            80% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-top: 10px;
+            opacity: 0;
+            animation: typing 3s steps(30, end) forwards;
+            animation-delay: 2s;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid var(--cream-white);
+        }
+
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        .cta-button {
+            background-color: var(--accent-red);
+            color: var(--cream-white);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); }
+            100% { transform: scale(1); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); }
+        }
+
+        /* Floating heart animation */
+        @keyframes float-up {
+            from { transform: translateY(0) scale(1); opacity: 1; }
+            to { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+
+        .heart {
+            position: absolute;
+            bottom: 0;
+            left: var(--left-position);
+            font-size: 2rem;
+            color: var(--primary-pink);
+            animation: float-up var(--float-duration) ease-in forwards;
+            animation-delay: var(--float-delay);
+            pointer-events: none;
+        }
+
+        /* Page transition animation */
+        .page-transition-out {
+            animation: fadeOut 1s ease-in-out forwards;
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.9); }
+        }
+
+        /* For mobile responsiveness */
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            .subtitle {
+                font-size: 1rem;
+            }
+            .cta-button {
+                font-size: 1rem;
+                padding: 12px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background sparkles effect -->
+    <div class="sparkle-container"></div>
+    <!-- Floating hearts effect -->
+    <div class="heart-container"></div>
+
+    <!-- Main content of the page -->
+    <div class="content">
+        <h1 class="main-title">A special day for a special person!!</h1>
+        <!-- <p class="subtitle">A special day for a special person.</p> -->
+        <button class="cta-button">Tap To Unwrap The Magic</button>
+    </div>
+
+    <script>
+        // JavaScript to create the dynamic sparkling stars
+        const sparkleContainer = document.querySelector('.sparkle-container');
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.width = Math.random() * 5 + 2 + 'px';
+            sparkle.style.height = sparkle.style.width;
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.top = Math.random() * 100 + 'vh';
+            sparkle.style.animationDuration = Math.random() * 3 + 2 + 's';
+            sparkleContainer.appendChild(sparkle);
+
+            // Remove sparkle after animation to save memory
+            setTimeout(() => {
+                sparkle.remove();
+            }, parseFloat(sparkle.style.animationDuration) * 1000);
+        }
+
+        // Create a new sparkle every 200ms
+        setInterval(createSparkle, 200);
+
+        // JavaScript to create the floating hearts effect
+        const heartContainer = document.querySelector('.heart-container');
+        const hearts = ['❤️', '💖', '✨'];
+
+        function createHeart() {
+            const heart = document.createElement('span');
+            heart.className = 'heart';
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.setProperty('--left-position', Math.random() * 100 + 'vw');
+            heart.style.setProperty('--float-duration', Math.random() * 5 + 3 + 's');
+            heart.style.setProperty('--float-delay', Math.random() * 2 + 's');
+            heartContainer.appendChild(heart);
+
+            // Remove heart after animation
+            setTimeout(() => {
+                heart.remove();
+            }, parseFloat(heart.style.animationDuration) * 1000);
+        }
+
+        // Create a new heart every 400ms
+        setInterval(createHeart, 400);
+
+        // Button click event listener for a smooth page transition
+        document.querySelector('.cta-button').addEventListener('click', () => {
+            // Start the fade-out animation
+            document.body.classList.add('page-transition-out');
+
+            // Wait for the animation to complete (1000ms = 1s)
+            setTimeout(() => {
+                window.location.href = 'celebration.html';
+            }, 1000); 
+        });
+    </script>
+</body>
+</html>
+    
